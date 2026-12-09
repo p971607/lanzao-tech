@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蓝藻科技 · 正阳县蓝藻科技工作室 — 人工智能应用软件与数字文化创意</title>
+  <meta name="description" content="正阳县蓝藻科技工作室专注人工智能应用软件开发、数字文化创意软件及文本内容合规检测服务。">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #fafafa;
+      --fg: #0a0a0a;
+      --fg-muted: #525252;
+      --fg-subtle: #737373;
+      --border: #e5e5e5;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    .shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--fg);
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .brand-mark::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2dd4bf;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--fg-muted);
+    }
+
+    nav a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--fg);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #ccfbf1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .lead {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--fg-muted);
+      max-width: 660px;
+    }
+
+    .facts {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      gap: 24px;
+    }
+
+    .fact-label {
+      font-size: 12px;
+      color: var(--fg-subtle);
+      margin-bottom: 6px;
+    }
+
+    .fact-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--fg);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding-top: 4px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    /* Capabilities Grid */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--border);
+      gap: 1px;
+    }
+
+    .cap-card {
+      background: var(--bg);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cap-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cap-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .cap-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--fg-muted);
+    }
+
+    /* Scenarios */
+    .scenario-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .scenario-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .scenario-item h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .scenario-item p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--fg-muted);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .contact-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      background: var(--bg);
+    }
+
+    .contact-label {
+      font-size: 12px;
+      color: var(--fg-subtle);
+      margin-bottom: 6px;
+    }
+
+    .contact-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--fg);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .contact-val.text {
+      font-family: var(--font-sans);
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--fg-subtle);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 48px 0 40px;
+      }
+      .facts,
+      .cap-grid,
+      .scenario-list,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>蓝藻科技 · LANZAO TECH</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#services">产品与服务</a>
+        <a href="#scenarios">应用场景</a>
+        <a href="#contact">联系我们</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow">人工智能应用软件 · 数字文化创意</div>
+        <h1>面向数字内容创作与文本合规的 AI 软件工作室</h1>
+        <p class="lead">
+          蓝藻科技（正阳县蓝藻科技工作室）专注于人工智能应用软件开发、数字文化创意工具研发及文本内容合规检测，为数字出版与内容创作团队提供轻量、稳定、可落地的技术方案。
+        </p>
+
+        <div class="facts">
+          <div>
+            <div class="fact-label">服务领域</div>
+            <div class="fact-value">AI 应用软件 & 数字文创工具</div>
+          </div>
+          <div>
+            <div class="fact-label">重点方向</div>
+            <div class="fact-value">长篇文本创作辅助与 AIGC 合规检测</div>
+          </div>
+          <div>
+            <div class="fact-label">所在地区</div>
+            <div class="fact-value">中国 · 河南</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services">
+        <div class="section-head">
+          <div class="section-kicker">01 / Services</div>
+          <h2>核心产品与技术服务</h2>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card">
+            <span class="cap-num">01</span>
+            <h3 class="cap-title">数字文化创意软件</h3>
+            <p class="cap-desc">围绕长篇小说与数字内容生产工作流，打造结构化大纲管理、辅助创作与多端协同效率软件。</p>
+          </article>
+          <article class="cap-card">
+            <span class="cap-num">02</span>
+            <h3 class="cap-title">文本合规与 AIGC 检测</h3>
+            <p class="cap-desc">面向网络文学、UGC 社区及内容审核流程，提供批量文本识别、生成痕迹评估与质量校验支持。</p>
+          </article>
+          <article class="cap-card">
+            <span class="cap-num">03</span>
+            <h3 class="cap-title">数据处理与系统集成</h3>
+            <p class="cap-desc">提供轻量级数据处理和存储支持、人工智能行业应用系统集成及日常信息系统运行维护。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="scenarios">
+        <div class="section-head">
+          <div class="section-kicker">02 / Scenarios</div>
+          <h2>典型应用场景</h2>
+        </div>
+
+        <div class="scenario-list">
+          <div class="scenario-item">
+            <h3>长篇小说与网文内容质量校验</h3>
+            <p>在创作与审校阶段自动对章节文本进行一致性检查与 AIGC 特征识别，辅助编辑和创作者把控成稿质量与平台合规要求。</p>
+          </div>
+          <div class="scenario-item">
+            <h3>数字内容平台与 UGC 文本筛查</h3>
+            <p>为中小型数字文化平台提供标准化的文本预处理与检测接口集成方案，降低人工初筛成本并保持审核标准稳定。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-head">
+          <div class="section-kicker">03 / Contact</div>
+          <h2>联系与合作</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <div class="contact-label">运营主体</div>
+            <div class="contact-val text">正阳县蓝藻科技工作室（个人独资）</div>
+          </div>
+          <div class="contact-box">
+            <div class="contact-label">联系电话</div>
+            <div class="contact-val">15793526191</div>
+          </div>
+          <div class="contact-box">
+            <div class="contact-label">微信咨询</div>
+            <div class="contact-val">loveday2043</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 正阳县蓝藻科技工作室（个人独资）</span>
+      <span>人工智能应用软件开发 · 数字文化创意软件开发</span>
+    </footer>
+  </div>
+</body>
+</html>
